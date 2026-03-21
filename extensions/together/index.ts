@@ -1,6 +1,6 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
-import { createProviderApiKeyAuthMethod } from "openclaw/plugin-sdk/provider-auth";
-import { buildSingleProviderApiKeyCatalog } from "openclaw/plugin-sdk/provider-catalog";
+import { definePluginEntry } from "entitytron/plugin-sdk/core";
+import { createProviderApiKeyAuthMethod } from "entitytron/plugin-sdk/provider-auth";
+import { buildSingleProviderApiKeyCatalog } from "entitytron/plugin-sdk/provider-catalog";
 import { applyTogetherConfig, TOGETHER_DEFAULT_MODEL_REF } from "./onboard.js";
 import { buildTogetherProvider } from "./provider-catalog.js";
 

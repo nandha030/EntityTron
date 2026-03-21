@@ -1,13 +1,13 @@
-import { createScopedChannelMediaMaxBytesResolver } from "openclaw/plugin-sdk/channel-runtime";
-import type { ChannelOutboundAdapter } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveOutboundSendDep, type OutboundSendDeps } from "openclaw/plugin-sdk/channel-runtime";
+import { createScopedChannelMediaMaxBytesResolver } from "entitytron/plugin-sdk/channel-runtime";
+import type { ChannelOutboundAdapter } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveOutboundSendDep, type OutboundSendDeps } from "entitytron/plugin-sdk/channel-runtime";
 import {
   attachChannelToResult,
   attachChannelToResults,
   createAttachedChannelResultAdapter,
-} from "openclaw/plugin-sdk/channel-send-result";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
-import { resolveTextChunkLimit } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/channel-send-result";
+import { resolveMarkdownTableMode } from "entitytron/plugin-sdk/config-runtime";
+import { resolveTextChunkLimit } from "entitytron/plugin-sdk/reply-runtime";
 import { markdownToSignalTextChunks } from "./format.js";
 import { sendMessageSignal } from "./send.js";
 

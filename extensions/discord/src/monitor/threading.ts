@@ -1,10 +1,10 @@
 import { ChannelType, type Client } from "@buape/carbon";
 import { Routes } from "discord-api-types/v10";
-import type { ReplyToMode } from "openclaw/plugin-sdk/config-runtime";
-import { createReplyReferencePlanner } from "openclaw/plugin-sdk/reply-runtime";
-import { buildAgentSessionKey } from "openclaw/plugin-sdk/routing";
-import { logVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { truncateUtf16Safe } from "openclaw/plugin-sdk/text-runtime";
+import type { ReplyToMode } from "entitytron/plugin-sdk/config-runtime";
+import { createReplyReferencePlanner } from "entitytron/plugin-sdk/reply-runtime";
+import { buildAgentSessionKey } from "entitytron/plugin-sdk/routing";
+import { logVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { truncateUtf16Safe } from "entitytron/plugin-sdk/text-runtime";
 import type { DiscordChannelConfigResolved } from "./allow-list.js";
 import type { DiscordMessageEvent } from "./listeners.js";
 import {

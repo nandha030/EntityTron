@@ -1,12 +1,12 @@
 {
-  "name": "@openclaw/whatsapp",
+  "name": "@entitytron/whatsapp",
   "version": "2026.3.14",
-  "description": "OpenClaw WhatsApp channel plugin",
+  "description": "EntityTron WhatsApp channel plugin",
   "type": "module",
   "dependencies": {
     "@whiskeysockets/baileys": "7.0.0-rc.9"
   },
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ],
@@ -22,7 +22,7 @@
       "systemImage": "message"
     },
     "install": {
-      "npmSpec": "@openclaw/whatsapp",
+      "npmSpec": "@entitytron/whatsapp",
       "localPath": "extensions/whatsapp",
       "defaultChoice": "npm"
     },

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/moonshot-provider",
+  "name": "@entitytron/moonshot-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Moonshot provider plugin",
+  "description": "EntityTron Moonshot provider plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/lobster";
+export * from "entitytron/plugin-sdk/lobster";

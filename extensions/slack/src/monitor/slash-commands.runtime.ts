@@ -4,17 +4,17 @@ import {
   listNativeCommandSpecsForConfig as listNativeCommandSpecsForConfigImpl,
   parseCommandArgs as parseCommandArgsImpl,
   resolveCommandArgMenu as resolveCommandArgMenuImpl,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
 
 type BuildCommandTextFromArgs =
-  typeof import("openclaw/plugin-sdk/reply-runtime").buildCommandTextFromArgs;
+  typeof import("entitytron/plugin-sdk/reply-runtime").buildCommandTextFromArgs;
 type FindCommandByNativeName =
-  typeof import("openclaw/plugin-sdk/reply-runtime").findCommandByNativeName;
+  typeof import("entitytron/plugin-sdk/reply-runtime").findCommandByNativeName;
 type ListNativeCommandSpecsForConfig =
-  typeof import("openclaw/plugin-sdk/reply-runtime").listNativeCommandSpecsForConfig;
-type ParseCommandArgs = typeof import("openclaw/plugin-sdk/reply-runtime").parseCommandArgs;
+  typeof import("entitytron/plugin-sdk/reply-runtime").listNativeCommandSpecsForConfig;
+type ParseCommandArgs = typeof import("entitytron/plugin-sdk/reply-runtime").parseCommandArgs;
 type ResolveCommandArgMenu =
-  typeof import("openclaw/plugin-sdk/reply-runtime").resolveCommandArgMenu;
+  typeof import("entitytron/plugin-sdk/reply-runtime").resolveCommandArgMenu;
 
 export function buildCommandTextFromArgs(
   ...args: Parameters<BuildCommandTextFromArgs>

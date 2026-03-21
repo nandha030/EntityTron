@@ -1,5 +1,5 @@
 import { Type } from "@sinclair/typebox";
-import { stringEnum } from "openclaw/plugin-sdk/core";
+import { stringEnum } from "entitytron/plugin-sdk/core";
 
 const discordComponentEmojiSchema = Type.Object({
   name: Type.String(),

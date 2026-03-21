@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/google-plugin",
+  "name": "@entitytron/google-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Google plugin",
+  "description": "EntityTron Google plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

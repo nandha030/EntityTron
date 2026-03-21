@@ -3,15 +3,15 @@ import {
   VENICE_BASE_URL,
   VENICE_DEFAULT_MODEL_REF,
   VENICE_MODEL_CATALOG,
-} from "openclaw/plugin-sdk/provider-models";
+} from "entitytron/plugin-sdk/provider-models";
 import {
   applyProviderConfigWithModelCatalogPreset,
-  type OpenClawConfig,
-} from "openclaw/plugin-sdk/provider-onboard";
+  type EntityTronConfig,
+} from "entitytron/plugin-sdk/provider-onboard";
 
 export { VENICE_DEFAULT_MODEL_REF };
 
-function applyVenicePreset(cfg: OpenClawConfig, primaryModelRef?: string): OpenClawConfig {
+function applyVenicePreset(cfg: EntityTronConfig, primaryModelRef?: string): EntityTronConfig {
   return applyProviderConfigWithModelCatalogPreset(cfg, {
     providerId: "venice",
     api: "openai-completions",
@@ -22,10 +22,10 @@ function applyVenicePreset(cfg: OpenClawConfig, primaryModelRef?: string): OpenC
   });
 }
 
-export function applyVeniceProviderConfig(cfg: OpenClawConfig): OpenClawConfig {
+export function applyVeniceProviderConfig(cfg: EntityTronConfig): EntityTronConfig {
   return applyVenicePreset(cfg);
 }
 
-export function applyVeniceConfig(cfg: OpenClawConfig): OpenClawConfig {
+export function applyVeniceConfig(cfg: EntityTronConfig): EntityTronConfig {
   return applyVenicePreset(cfg, VENICE_DEFAULT_MODEL_REF);
 }

@@ -1,9 +1,9 @@
-import { resolveMessagePrefix } from "openclaw/plugin-sdk/agent-runtime";
-import type { loadConfig } from "openclaw/plugin-sdk/config-runtime";
+import { resolveMessagePrefix } from "entitytron/plugin-sdk/agent-runtime";
+import type { loadConfig } from "entitytron/plugin-sdk/config-runtime";
 import {
   formatInboundEnvelope,
   type EnvelopeFormatOptions,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
 import type { WebInboundMsg } from "../types.js";
 
 export function formatReplyContext(msg: WebInboundMsg) {

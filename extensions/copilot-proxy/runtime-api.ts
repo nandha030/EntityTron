@@ -1,6 +1,6 @@
-export { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
+export { definePluginEntry } from "entitytron/plugin-sdk/plugin-entry";
 export type {
-  OpenClawPluginApi,
+  EntityTronPluginApi,
   ProviderAuthContext,
   ProviderAuthResult,
-} from "openclaw/plugin-sdk/core";
+} from "entitytron/plugin-sdk/core";

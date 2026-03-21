@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/sglang-provider",
+  "name": "@entitytron/sglang-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw SGLang provider plugin",
+  "description": "EntityTron SGLang provider plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

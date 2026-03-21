@@ -4,9 +4,9 @@ import {
   getContentType,
   normalizeMessageContent,
 } from "@whiskeysockets/baileys";
-import { formatLocationText, type NormalizedLocation } from "openclaw/plugin-sdk/channel-runtime";
-import { logVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { jidToE164 } from "openclaw/plugin-sdk/text-runtime";
+import { formatLocationText, type NormalizedLocation } from "entitytron/plugin-sdk/channel-runtime";
+import { logVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { jidToE164 } from "entitytron/plugin-sdk/text-runtime";
 import { parseVcard } from "../vcard.js";
 
 function unwrapMessage(message: proto.IMessage | undefined): proto.IMessage | undefined {

@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/qwen-portal-auth";
+export * from "entitytron/plugin-sdk/qwen-portal-auth";

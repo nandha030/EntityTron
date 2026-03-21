@@ -3,11 +3,11 @@ import {
   readNumberParam,
   readStringArrayParam,
   readStringParam,
-} from "openclaw/plugin-sdk/agent-runtime";
-import { readBooleanParam } from "openclaw/plugin-sdk/boolean-param";
-import { resolveReactionMessageId } from "openclaw/plugin-sdk/channel-runtime";
-import type { ChannelMessageActionContext } from "openclaw/plugin-sdk/channel-runtime";
-import { normalizeInteractiveReply } from "openclaw/plugin-sdk/interactive-runtime";
+} from "entitytron/plugin-sdk/agent-runtime";
+import { readBooleanParam } from "entitytron/plugin-sdk/boolean-param";
+import { resolveReactionMessageId } from "entitytron/plugin-sdk/channel-runtime";
+import type { ChannelMessageActionContext } from "entitytron/plugin-sdk/channel-runtime";
+import { normalizeInteractiveReply } from "entitytron/plugin-sdk/interactive-runtime";
 import { buildDiscordInteractiveComponents } from "../shared-interactive.js";
 import { resolveDiscordChannelId } from "../targets.js";
 import { tryHandleDiscordMessageActionGuildAdmin } from "./handle-action.guild-admin.js";

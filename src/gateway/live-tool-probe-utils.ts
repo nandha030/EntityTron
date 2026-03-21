@@ -20,9 +20,9 @@ const NONCE_REFUSAL_MARKERS = [
   "can't comply",
   "can’t comply",
   "cannot comply",
-  "isn't a real openclaw probe",
-  "is not a real openclaw probe",
-  "not a real openclaw probe",
+  "isn't a real entitytron probe",
+  "is not a real entitytron probe",
+  "not a real entitytron probe",
   "no part of the system asks me",
 ];
 

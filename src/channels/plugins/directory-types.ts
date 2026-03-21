@@ -1,7 +1,7 @@
-import type { OpenClawConfig } from "../../config/types.js";
+import type { EntityTronConfig } from "../../config/types.js";
 
 export type DirectoryConfigParams = {
-  cfg: OpenClawConfig;
+  cfg: EntityTronConfig;
   accountId?: string | null;
   query?: string | null;
   limit?: number | null;

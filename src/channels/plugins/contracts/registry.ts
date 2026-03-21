@@ -9,7 +9,7 @@ import {
 import { createFeishuThreadBindingManager } from "../../../../extensions/feishu/api.js";
 import { createMatrixThreadBindingManager } from "../../../../extensions/matrix/api.js";
 import { createTelegramThreadBindingManager } from "../../../../extensions/telegram/runtime-api.js";
-import type { OpenClawConfig } from "../../../config/config.js";
+import type { EntityTronConfig } from "../../../config/config.js";
 import {
   getSessionBindingService,
   type SessionBindingCapabilities,
@@ -38,7 +38,7 @@ type ActionsContractEntry = {
   unsupportedAction?: string;
   cases: Array<{
     name: string;
-    cfg: OpenClawConfig;
+    cfg: EntityTronConfig;
     expectedActions: string[];
     expectedCapabilities?: string[];
     beforeTest?: () => void;
@@ -50,14 +50,14 @@ type SetupContractEntry = {
   plugin: Pick<ChannelPlugin, "id" | "config" | "setup">;
   cases: Array<{
     name: string;
-    cfg: OpenClawConfig;
+    cfg: EntityTronConfig;
     accountId?: string;
     input: Record<string, unknown>;
     expectedAccountId?: string;
     expectedValidation?: string | null;
     beforeTest?: () => void;
-    assertPatchedConfig?: (cfg: OpenClawConfig) => void;
-    assertResolvedAccount?: (account: unknown, cfg: OpenClawConfig) => void;
+    assertPatchedConfig?: (cfg: EntityTronConfig) => void;
+    assertResolvedAccount?: (account: unknown, cfg: EntityTronConfig) => void;
   }>;
 };
 
@@ -66,7 +66,7 @@ type StatusContractEntry = {
   plugin: Pick<ChannelPlugin, "id" | "config" | "status">;
   cases: Array<{
     name: string;
-    cfg: OpenClawConfig;
+    cfg: EntityTronConfig;
     accountId?: string;
     runtime?: Record<string, unknown>;
     probe?: unknown;
@@ -123,7 +123,7 @@ type DirectoryContractEntry = {
   id: string;
   plugin: Pick<ChannelPlugin, "id" | "directory">;
   coverage: "lookups" | "presence";
-  cfg?: OpenClawConfig;
+  cfg?: EntityTronConfig;
   accountId?: string;
 };
 
@@ -207,7 +207,7 @@ bundledChannelRuntimeSetters.setLineRuntime({
     line: {
       listLineAccountIds,
       resolveDefaultLineAccountId,
-      resolveLineAccount: ({ cfg, accountId }: { cfg: OpenClawConfig; accountId?: string }) =>
+      resolveLineAccount: ({ cfg, accountId }: { cfg: EntityTronConfig; accountId?: string }) =>
         resolveLineAccount({ cfg, accountId }),
     },
   },
@@ -235,7 +235,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               appToken: "xapp-test",
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: [
           "send",
           "react",
@@ -264,7 +264,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               },
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: [
           "send",
           "react",
@@ -289,7 +289,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               enabled: true,
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: [],
         expectedCapabilities: [],
       },
@@ -310,7 +310,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               baseUrl: "https://chat.example.com",
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: ["send", "react"],
         expectedCapabilities: ["buttons"],
       },
@@ -325,7 +325,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               actions: { reactions: false },
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: ["send"],
         expectedCapabilities: ["buttons"],
       },
@@ -337,7 +337,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
               enabled: true,
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         expectedActions: [],
         expectedCapabilities: [],
       },
@@ -349,7 +349,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
     cases: [
       {
         name: "forwards runtime-backed Telegram actions and capabilities",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         expectedActions: ["send", "poll", "react"],
         expectedCapabilities: ["interactive", "buttons"],
         beforeTest: () => {
@@ -368,7 +368,7 @@ export const actionContractRegistry: ActionsContractEntry[] = [
     cases: [
       {
         name: "forwards runtime-backed Discord actions and capabilities",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         expectedActions: ["send", "react", "poll"],
         expectedCapabilities: ["interactive", "components"],
         beforeTest: () => {
@@ -390,7 +390,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
     cases: [
       {
         name: "default account stores tokens and enables the channel",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         input: {
           botToken: "xoxb-test",
           appToken: "xapp-test",
@@ -404,7 +404,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
       },
       {
         name: "non-default env setup is rejected",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         accountId: "ops",
         input: {
           useEnv: true,
@@ -420,7 +420,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
     cases: [
       {
         name: "default account stores token and normalized base URL",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         input: {
           botToken: "test-token",
           httpUrl: "https://chat.example.com/",
@@ -434,7 +434,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
       },
       {
         name: "missing credentials are rejected",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         input: {
           httpUrl: "",
         },
@@ -449,7 +449,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
     cases: [
       {
         name: "default account stores token and secret",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         input: {
           channelAccessToken: "line-token",
           channelSecret: "line-secret",
@@ -463,7 +463,7 @@ export const setupContractRegistry: SetupContractEntry[] = [
       },
       {
         name: "non-default env setup is rejected",
-        cfg: {} as OpenClawConfig,
+        cfg: {} as EntityTronConfig,
         accountId: "ops",
         input: {
           useEnv: true,
@@ -489,7 +489,7 @@ export const statusContractRegistry: StatusContractEntry[] = [
               appToken: "xapp-test",
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         runtime: {
           accountId: "default",
           connected: true,
@@ -518,7 +518,7 @@ export const statusContractRegistry: StatusContractEntry[] = [
               baseUrl: "https://chat.example.com",
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         runtime: {
           accountId: "default",
           connected: true,
@@ -549,7 +549,7 @@ export const statusContractRegistry: StatusContractEntry[] = [
               channelSecret: "line-secret",
             },
           },
-        } as OpenClawConfig,
+        } as EntityTronConfig,
         runtime: {
           accountId: "default",
           running: true,
@@ -593,7 +593,7 @@ export const directoryContractRegistry: DirectoryContractEntry[] = surfaceContra
 
 const baseSessionBindingCfg = {
   session: { mainKey: "main", scope: "per-sender" },
-} satisfies OpenClawConfig;
+} satisfies EntityTronConfig;
 
 async function createContractMatrixThreadBindingManager() {
   const stateDir = await fs.mkdtemp(path.join(os.tmpdir(), "matrix-contract-thread-bindings-"));

@@ -1,5 +1,5 @@
 export type {
-  OpenClawPluginApi,
+  EntityTronPluginApi,
   ProviderAuthContext,
   ProviderAuthMethodNonInteractiveContext,
   ProviderAuthResult,

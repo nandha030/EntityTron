@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/msteams";
+export * from "entitytron/plugin-sdk/msteams";

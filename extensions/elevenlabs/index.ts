@@ -1,5 +1,5 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
-import { buildElevenLabsSpeechProvider } from "openclaw/plugin-sdk/speech";
+import { definePluginEntry } from "entitytron/plugin-sdk/core";
+import { buildElevenLabsSpeechProvider } from "entitytron/plugin-sdk/speech";
 
 export default definePluginEntry({
   id: "elevenlabs",

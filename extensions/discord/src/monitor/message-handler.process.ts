@@ -1,40 +1,40 @@
 import { ChannelType, type RequestClient } from "@buape/carbon";
-import { resolveAckReaction, resolveHumanDelayConfig } from "openclaw/plugin-sdk/agent-runtime";
-import { EmbeddedBlockChunker } from "openclaw/plugin-sdk/agent-runtime";
-import { createChannelReplyPipeline } from "openclaw/plugin-sdk/channel-reply-pipeline";
-import { shouldAckReaction as shouldAckReactionGate } from "openclaw/plugin-sdk/channel-runtime";
-import { logTypingFailure, logAckFailure } from "openclaw/plugin-sdk/channel-runtime";
-import { recordInboundSession } from "openclaw/plugin-sdk/channel-runtime";
+import { resolveAckReaction, resolveHumanDelayConfig } from "entitytron/plugin-sdk/agent-runtime";
+import { EmbeddedBlockChunker } from "entitytron/plugin-sdk/agent-runtime";
+import { createChannelReplyPipeline } from "entitytron/plugin-sdk/channel-reply-pipeline";
+import { shouldAckReaction as shouldAckReactionGate } from "entitytron/plugin-sdk/channel-runtime";
+import { logTypingFailure, logAckFailure } from "entitytron/plugin-sdk/channel-runtime";
+import { recordInboundSession } from "entitytron/plugin-sdk/channel-runtime";
 import {
   createStatusReactionController,
   DEFAULT_TIMING,
   type StatusReactionAdapter,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { isDangerousNameMatchingEnabled } from "openclaw/plugin-sdk/config-runtime";
-import { resolveDiscordPreviewStreamMode } from "openclaw/plugin-sdk/config-runtime";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
-import { readSessionUpdatedAt, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { getAgentScopedMediaLocalRoots } from "openclaw/plugin-sdk/media-runtime";
-import { resolveSendableOutboundReplyParts } from "openclaw/plugin-sdk/reply-payload";
-import { resolveChunkMode } from "openclaw/plugin-sdk/reply-runtime";
-import { dispatchInboundMessage } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/channel-runtime";
+import { isDangerousNameMatchingEnabled } from "entitytron/plugin-sdk/config-runtime";
+import { resolveDiscordPreviewStreamMode } from "entitytron/plugin-sdk/config-runtime";
+import { resolveMarkdownTableMode } from "entitytron/plugin-sdk/config-runtime";
+import { readSessionUpdatedAt, resolveStorePath } from "entitytron/plugin-sdk/config-runtime";
+import { getAgentScopedMediaLocalRoots } from "entitytron/plugin-sdk/media-runtime";
+import { resolveSendableOutboundReplyParts } from "entitytron/plugin-sdk/reply-payload";
+import { resolveChunkMode } from "entitytron/plugin-sdk/reply-runtime";
+import { dispatchInboundMessage } from "entitytron/plugin-sdk/reply-runtime";
 import {
   formatInboundEnvelope,
   resolveEnvelopeFormatOptions,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
 import {
   buildPendingHistoryContextFromMap,
   clearHistoryEntriesIfEnabled,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { createReplyDispatcherWithTyping } from "openclaw/plugin-sdk/reply-runtime";
-import type { ReplyPayload } from "openclaw/plugin-sdk/reply-runtime";
-import { buildAgentSessionKey } from "openclaw/plugin-sdk/routing";
-import { resolveThreadSessionKeys } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { convertMarkdownTables } from "openclaw/plugin-sdk/text-runtime";
-import { stripReasoningTagsFromText } from "openclaw/plugin-sdk/text-runtime";
-import { truncateUtf16Safe } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "entitytron/plugin-sdk/reply-runtime";
+import { createReplyDispatcherWithTyping } from "entitytron/plugin-sdk/reply-runtime";
+import type { ReplyPayload } from "entitytron/plugin-sdk/reply-runtime";
+import { buildAgentSessionKey } from "entitytron/plugin-sdk/routing";
+import { resolveThreadSessionKeys } from "entitytron/plugin-sdk/routing";
+import { danger, logVerbose, shouldLogVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { convertMarkdownTables } from "entitytron/plugin-sdk/text-runtime";
+import { stripReasoningTagsFromText } from "entitytron/plugin-sdk/text-runtime";
+import { truncateUtf16Safe } from "entitytron/plugin-sdk/text-runtime";
 import { resolveDiscordMaxLinesPerMessage } from "../accounts.js";
 import { chunkDiscordTextWithMode } from "../chunk.js";
 import { resolveDiscordDraftStreamingChunking } from "../draft-chunking.js";

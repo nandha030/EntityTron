@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/tlon";
+export * from "entitytron/plugin-sdk/tlon";

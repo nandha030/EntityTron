@@ -1,7 +1,7 @@
-import { formatErrorMessage } from "openclaw/plugin-sdk/infra-runtime";
-import { danger } from "openclaw/plugin-sdk/runtime-env";
-import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
+import { formatErrorMessage } from "entitytron/plugin-sdk/infra-runtime";
+import { danger } from "entitytron/plugin-sdk/runtime-env";
+import { createSubsystemLogger } from "entitytron/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "entitytron/plugin-sdk/runtime-env";
 
 export type TelegramApiLogger = (message: string) => void;
 

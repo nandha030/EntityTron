@@ -58,10 +58,10 @@ export async function withTempHome<T>(fn: (home: string) => Promise<T>): Promise
     },
     {
       env: {
-        OPENCLAW_AGENT_DIR: (home) => path.join(home, ".openclaw", "agent"),
-        PI_CODING_AGENT_DIR: (home) => path.join(home, ".openclaw", "agent"),
+        ENTITYTRON_AGENT_DIR: (home) => path.join(home, ".entitytron", "agent"),
+        PI_CODING_AGENT_DIR: (home) => path.join(home, ".entitytron", "agent"),
       },
-      prefix: "openclaw-reply-",
+      prefix: "entitytron-reply-",
     },
   );
 }
@@ -78,7 +78,7 @@ export function makeWhatsAppDirectiveConfig(
   return {
     agents: {
       defaults: {
-        workspace: path.join(home, "openclaw"),
+        workspace: path.join(home, "entitytron"),
         ...defaults,
       },
     },
@@ -149,7 +149,7 @@ export function makeRestrictedElevatedDisabledConfig(home: string) {
     agents: {
       defaults: {
         model: "anthropic/claude-opus-4-5",
-        workspace: path.join(home, "openclaw"),
+        workspace: path.join(home, "entitytron"),
       },
       list: [
         {

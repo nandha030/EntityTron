@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/openshell-sandbox",
+  "name": "@entitytron/openshell-sandbox",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw OpenShell sandbox backend",
+  "description": "EntityTron OpenShell sandbox backend",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

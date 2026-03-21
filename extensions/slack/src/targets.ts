@@ -6,7 +6,7 @@ import {
   type MessagingTarget,
   type MessagingTargetKind,
   type MessagingTargetParseOptions,
-} from "openclaw/plugin-sdk/channel-runtime";
+} from "entitytron/plugin-sdk/channel-runtime";
 
 export type SlackTargetKind = MessagingTargetKind;
 

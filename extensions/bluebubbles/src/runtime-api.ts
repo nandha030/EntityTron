@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/bluebubbles";
+export * from "entitytron/plugin-sdk/bluebubbles";

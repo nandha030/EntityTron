@@ -1,35 +1,35 @@
-import { resolveIdentityNamePrefix } from "openclaw/plugin-sdk/agent-runtime";
-import { createChannelReplyPipeline } from "openclaw/plugin-sdk/channel-reply-pipeline";
-import { toLocationContext } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveInboundSessionEnvelopeContext } from "openclaw/plugin-sdk/channel-runtime";
-import type { loadConfig } from "openclaw/plugin-sdk/config-runtime";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
-import { recordSessionMetaFromInbound } from "openclaw/plugin-sdk/config-runtime";
-import { getAgentScopedMediaLocalRoots } from "openclaw/plugin-sdk/media-runtime";
-import { resolveSendableOutboundReplyParts } from "openclaw/plugin-sdk/reply-payload";
-import { resolveChunkMode, resolveTextChunkLimit } from "openclaw/plugin-sdk/reply-runtime";
-import { shouldComputeCommandAuthorized } from "openclaw/plugin-sdk/reply-runtime";
-import { formatInboundEnvelope } from "openclaw/plugin-sdk/reply-runtime";
-import type { getReplyFromConfig } from "openclaw/plugin-sdk/reply-runtime";
+import { resolveIdentityNamePrefix } from "entitytron/plugin-sdk/agent-runtime";
+import { createChannelReplyPipeline } from "entitytron/plugin-sdk/channel-reply-pipeline";
+import { toLocationContext } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveInboundSessionEnvelopeContext } from "entitytron/plugin-sdk/channel-runtime";
+import type { loadConfig } from "entitytron/plugin-sdk/config-runtime";
+import { resolveMarkdownTableMode } from "entitytron/plugin-sdk/config-runtime";
+import { recordSessionMetaFromInbound } from "entitytron/plugin-sdk/config-runtime";
+import { getAgentScopedMediaLocalRoots } from "entitytron/plugin-sdk/media-runtime";
+import { resolveSendableOutboundReplyParts } from "entitytron/plugin-sdk/reply-payload";
+import { resolveChunkMode, resolveTextChunkLimit } from "entitytron/plugin-sdk/reply-runtime";
+import { shouldComputeCommandAuthorized } from "entitytron/plugin-sdk/reply-runtime";
+import { formatInboundEnvelope } from "entitytron/plugin-sdk/reply-runtime";
+import type { getReplyFromConfig } from "entitytron/plugin-sdk/reply-runtime";
 import {
   buildHistoryContextFromEntries,
   type HistoryEntry,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { dispatchReplyWithBufferedBlockDispatcher } from "openclaw/plugin-sdk/reply-runtime";
-import type { ReplyPayload } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "entitytron/plugin-sdk/reply-runtime";
+import { dispatchReplyWithBufferedBlockDispatcher } from "entitytron/plugin-sdk/reply-runtime";
+import type { ReplyPayload } from "entitytron/plugin-sdk/reply-runtime";
 import {
   resolveInboundLastRouteSessionKey,
   type resolveAgentRoute,
-} from "openclaw/plugin-sdk/routing";
-import { logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import type { getChildLogger } from "openclaw/plugin-sdk/runtime-env";
+} from "entitytron/plugin-sdk/routing";
+import { logVerbose, shouldLogVerbose } from "entitytron/plugin-sdk/runtime-env";
+import type { getChildLogger } from "entitytron/plugin-sdk/runtime-env";
 import {
   readStoreAllowFromForDmPolicy,
   resolvePinnedMainDmOwnerFromAllowlist,
   resolveDmGroupAccessWithCommandGate,
-} from "openclaw/plugin-sdk/security-runtime";
-import { jidToE164, normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/security-runtime";
+import { jidToE164, normalizeE164 } from "entitytron/plugin-sdk/text-runtime";
 import { resolveWhatsAppAccount } from "../../accounts.js";
 import { newConnectionId } from "../../reconnect.js";
 import { formatError } from "../../session.js";

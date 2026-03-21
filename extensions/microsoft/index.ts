@@ -1,5 +1,5 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
-import { buildMicrosoftSpeechProvider } from "openclaw/plugin-sdk/speech";
+import { definePluginEntry } from "entitytron/plugin-sdk/core";
+import { buildMicrosoftSpeechProvider } from "entitytron/plugin-sdk/speech";
 
 export default definePluginEntry({
   id: "microsoft",

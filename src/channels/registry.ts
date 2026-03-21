@@ -6,8 +6,8 @@ export type { ChatChannelId } from "./ids.js";
 
 export type ChatChannelMeta = ChannelMeta;
 
-const WEBSITE_URL = "https://openclaw.ai";
-const REGISTRY_STATE = Symbol.for("openclaw.pluginRegistryState");
+const WEBSITE_URL = "https://entitytron.ai";
+const REGISTRY_STATE = Symbol.for("entitytron.pluginRegistryState");
 
 type RegisteredChannelPluginEntry = {
   plugin: {

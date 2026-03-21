@@ -1,26 +1,26 @@
-import { formatNormalizedAllowFromEntries } from "openclaw/plugin-sdk/allow-from";
+import { formatNormalizedAllowFromEntries } from "entitytron/plugin-sdk/allow-from";
 import {
   createScopedChannelConfigAdapter,
   createScopedDmSecurityResolver,
-} from "openclaw/plugin-sdk/channel-config-helpers";
+} from "entitytron/plugin-sdk/channel-config-helpers";
 import {
   composeWarningCollectors,
   createAllowlistProviderGroupPolicyWarningCollector,
   createConditionalWarningCollector,
   createAllowlistProviderOpenWarningCollector,
-} from "openclaw/plugin-sdk/channel-policy";
+} from "entitytron/plugin-sdk/channel-policy";
 import {
   createAttachedChannelResultAdapter,
   createChannelDirectoryAdapter,
   createTopLevelChannelReplyToModeResolver,
   createTextPairingAdapter,
-} from "openclaw/plugin-sdk/channel-runtime";
+} from "entitytron/plugin-sdk/channel-runtime";
 import {
   listResolvedDirectoryGroupEntriesFromMapKeys,
   listResolvedDirectoryUserEntriesFromAllowFrom,
-} from "openclaw/plugin-sdk/directory-runtime";
-import { buildPassiveProbedChannelStatusSummary } from "openclaw/plugin-sdk/extension-shared";
-import { createLazyRuntimeNamedExport } from "openclaw/plugin-sdk/lazy-runtime";
+} from "entitytron/plugin-sdk/directory-runtime";
+import { buildPassiveProbedChannelStatusSummary } from "entitytron/plugin-sdk/extension-shared";
+import { createLazyRuntimeNamedExport } from "entitytron/plugin-sdk/lazy-runtime";
 import {
   buildComputedAccountStatusSnapshot,
   buildChannelConfigSchema,
@@ -34,7 +34,7 @@ import {
   type ChannelMessageActionAdapter,
   type ChannelPlugin,
   type ChannelStatusIssue,
-  type OpenClawConfig,
+  type EntityTronConfig,
 } from "../runtime-api.js";
 import { GoogleChatConfigSchema } from "../runtime-api.js";
 import {
@@ -126,7 +126,7 @@ const collectGoogleChatGroupPolicyWarnings =
   });
 
 const collectGoogleChatSecurityWarnings = composeWarningCollectors<{
-  cfg: OpenClawConfig;
+  cfg: EntityTronConfig;
   account: ResolvedGoogleChatAccount;
 }>(
   collectGoogleChatGroupPolicyWarnings,

@@ -1,21 +1,21 @@
 {
-  "name": "@openclaw/googlechat",
+  "name": "@entitytron/googlechat",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Google Chat channel plugin",
+  "description": "EntityTron Google Chat channel plugin",
   "type": "module",
   "dependencies": {
     "google-auth-library": "^10.6.2"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.3.11"
+    "entitytron": ">=2026.3.11"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "entitytron": {
       "optional": true
     }
   },
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ],
@@ -35,7 +35,7 @@
       "order": 55
     },
     "install": {
-      "npmSpec": "@openclaw/googlechat",
+      "npmSpec": "@entitytron/googlechat",
       "localPath": "extensions/googlechat",
       "defaultChoice": "npm"
     }

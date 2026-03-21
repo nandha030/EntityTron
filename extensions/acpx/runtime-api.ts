@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/acpx";
+export * from "entitytron/plugin-sdk/acpx";

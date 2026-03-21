@@ -1,6 +1,6 @@
-import type { ChannelSetupAdapter } from "openclaw/plugin-sdk/channel-runtime";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { DEFAULT_ACCOUNT_ID } from "openclaw/plugin-sdk/routing";
+import type { ChannelSetupAdapter } from "entitytron/plugin-sdk/channel-runtime";
+import type { EntityTronConfig } from "entitytron/plugin-sdk/config-runtime";
+import { DEFAULT_ACCOUNT_ID } from "entitytron/plugin-sdk/routing";
 import {
   createTopLevelChannelAllowFromSetter,
   createTopLevelChannelDmPolicy,
@@ -9,11 +9,11 @@ import {
   patchTopLevelChannelConfigSection,
   promptParsedAllowFromForAccount,
   splitSetupEntries,
-} from "openclaw/plugin-sdk/setup";
-import type { ChannelSetupDmPolicy } from "openclaw/plugin-sdk/setup";
-import type { ChannelSetupWizard } from "openclaw/plugin-sdk/setup";
-import { formatDocsLink } from "openclaw/plugin-sdk/setup";
-import type { WizardPrompter } from "openclaw/plugin-sdk/setup";
+} from "entitytron/plugin-sdk/setup";
+import type { ChannelSetupDmPolicy } from "entitytron/plugin-sdk/setup";
+import type { ChannelSetupWizard } from "entitytron/plugin-sdk/setup";
+import { formatDocsLink } from "entitytron/plugin-sdk/setup";
+import type { WizardPrompter } from "entitytron/plugin-sdk/setup";
 import { DEFAULT_RELAYS } from "./default-relays.js";
 import { getPublicKeyFromPrivate, normalizePubkey } from "./nostr-bus.js";
 import { resolveNostrAccount } from "./types.js";
@@ -69,9 +69,9 @@ function parseNostrAllowFrom(raw: string): { entries: string[]; error?: string }
 }
 
 async function promptNostrAllowFrom(params: {
-  cfg: OpenClawConfig;
+  cfg: EntityTronConfig;
   prompter: WizardPrompter;
-}): Promise<OpenClawConfig> {
+}): Promise<EntityTronConfig> {
   return await promptParsedAllowFromForAccount({
     cfg: params.cfg,
     defaultAccountId: DEFAULT_ACCOUNT_ID,

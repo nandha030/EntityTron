@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/twitch";
+export * from "entitytron/plugin-sdk/twitch";

@@ -1,2 +1,2 @@
-export * from "openclaw/plugin-sdk/synology-chat";
+export * from "entitytron/plugin-sdk/synology-chat";
 export * from "./setup-api.js";

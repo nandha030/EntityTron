@@ -1,12 +1,12 @@
-import { buildDmGroupAccountAllowlistAdapter } from "openclaw/plugin-sdk/allowlist-config-edit";
+import { buildDmGroupAccountAllowlistAdapter } from "entitytron/plugin-sdk/allowlist-config-edit";
 import {
   createAttachedChannelResultAdapter,
   resolveOutboundSendDep,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { buildOutboundBaseSessionKey } from "openclaw/plugin-sdk/core";
-import { buildPassiveProbedChannelStatusSummary } from "openclaw/plugin-sdk/extension-shared";
-import { createLazyRuntimeModule } from "openclaw/plugin-sdk/lazy-runtime";
-import { type RoutePeer } from "openclaw/plugin-sdk/routing";
+} from "entitytron/plugin-sdk/channel-runtime";
+import { buildOutboundBaseSessionKey } from "entitytron/plugin-sdk/core";
+import { buildPassiveProbedChannelStatusSummary } from "entitytron/plugin-sdk/extension-shared";
+import { createLazyRuntimeModule } from "entitytron/plugin-sdk/lazy-runtime";
+import { type RoutePeer } from "entitytron/plugin-sdk/routing";
 import {
   collectStatusIssuesFromLastError,
   DEFAULT_ACCOUNT_ID,

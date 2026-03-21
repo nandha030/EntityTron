@@ -6,8 +6,8 @@ import type { TelegramContext } from "./types.js";
 const saveMediaBuffer = vi.fn();
 const fetchRemoteMedia = vi.fn();
 
-vi.mock("openclaw/plugin-sdk/media-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/media-runtime")>();
+vi.mock("entitytron/plugin-sdk/media-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("entitytron/plugin-sdk/media-runtime")>();
   return {
     ...actual,
     saveMediaBuffer: (...args: unknown[]) => saveMediaBuffer(...args),
@@ -15,8 +15,8 @@ vi.mock("openclaw/plugin-sdk/media-runtime", async (importOriginal) => {
   };
 });
 
-vi.mock("openclaw/plugin-sdk/runtime-env", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/runtime-env")>();
+vi.mock("entitytron/plugin-sdk/runtime-env", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("entitytron/plugin-sdk/runtime-env")>();
   return {
     ...actual,
     logVerbose: () => {},

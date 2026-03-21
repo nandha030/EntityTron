@@ -1,29 +1,29 @@
-import { appendCronStyleCurrentTimeLine } from "openclaw/plugin-sdk/agent-runtime";
-import { resolveWhatsAppHeartbeatRecipients } from "openclaw/plugin-sdk/channel-runtime";
-import { loadConfig } from "openclaw/plugin-sdk/config-runtime";
+import { appendCronStyleCurrentTimeLine } from "entitytron/plugin-sdk/agent-runtime";
+import { resolveWhatsAppHeartbeatRecipients } from "entitytron/plugin-sdk/channel-runtime";
+import { loadConfig } from "entitytron/plugin-sdk/config-runtime";
 import {
   loadSessionStore,
   resolveSessionKey,
   resolveStorePath,
   updateSessionStore,
-} from "openclaw/plugin-sdk/config-runtime";
-import { emitHeartbeatEvent, resolveIndicatorType } from "openclaw/plugin-sdk/infra-runtime";
-import { resolveHeartbeatVisibility } from "openclaw/plugin-sdk/infra-runtime";
+} from "entitytron/plugin-sdk/config-runtime";
+import { emitHeartbeatEvent, resolveIndicatorType } from "entitytron/plugin-sdk/infra-runtime";
+import { resolveHeartbeatVisibility } from "entitytron/plugin-sdk/infra-runtime";
 import {
   hasOutboundReplyContent,
   resolveSendableOutboundReplyParts,
-} from "openclaw/plugin-sdk/reply-payload";
-import { resolveHeartbeatReplyPayload } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-payload";
+import { resolveHeartbeatReplyPayload } from "entitytron/plugin-sdk/reply-runtime";
 import {
   DEFAULT_HEARTBEAT_ACK_MAX_CHARS,
   resolveHeartbeatPrompt,
   stripHeartbeatToken,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { getReplyFromConfig } from "openclaw/plugin-sdk/reply-runtime";
-import { HEARTBEAT_TOKEN } from "openclaw/plugin-sdk/reply-runtime";
-import { normalizeMainKey } from "openclaw/plugin-sdk/routing";
-import { getChildLogger } from "openclaw/plugin-sdk/runtime-env";
-import { redactIdentifier } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { getReplyFromConfig } from "entitytron/plugin-sdk/reply-runtime";
+import { HEARTBEAT_TOKEN } from "entitytron/plugin-sdk/reply-runtime";
+import { normalizeMainKey } from "entitytron/plugin-sdk/routing";
+import { getChildLogger } from "entitytron/plugin-sdk/runtime-env";
+import { redactIdentifier } from "entitytron/plugin-sdk/text-runtime";
 import { newConnectionId } from "../reconnect.js";
 import { sendMessageWhatsApp } from "../send.js";
 import { formatError } from "../session.js";

@@ -1,10 +1,10 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { resolveThreadSessionKeys } from "openclaw/plugin-sdk/routing";
+import type { EntityTronConfig } from "entitytron/plugin-sdk/config-runtime";
+import { resolveThreadSessionKeys } from "entitytron/plugin-sdk/routing";
 import { describe, expect, it } from "vitest";
 import { resolveTelegramConversationBaseSessionKey } from "./conversation-route.js";
 
 describe("resolveTelegramConversationBaseSessionKey", () => {
-  const cfg: OpenClawConfig = {};
+  const cfg: EntityTronConfig = {};
 
   it("keeps the routed session key for the default account", () => {
     expect(

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/opencode-provider",
+  "name": "@entitytron/opencode-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw OpenCode Zen provider plugin",
+  "description": "EntityTron OpenCode Zen provider plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

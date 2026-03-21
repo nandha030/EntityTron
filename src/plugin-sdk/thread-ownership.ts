@@ -2,5 +2,5 @@
 // Keep this list additive and scoped to symbols used under extensions/thread-ownership.
 
 export { definePluginEntry } from "./core.js";
-export type { OpenClawConfig } from "../config/config.js";
-export type { OpenClawPluginApi } from "../plugins/types.js";
+export type { EntityTronConfig } from "../config/config.js";
+export type { EntityTronPluginApi } from "../plugins/types.js";

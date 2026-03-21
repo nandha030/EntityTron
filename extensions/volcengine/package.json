@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/volcengine-provider",
+  "name": "@entitytron/volcengine-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Volcengine provider plugin",
+  "description": "EntityTron Volcengine provider plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

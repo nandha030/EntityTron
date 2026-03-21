@@ -18,9 +18,9 @@ describe("noteSessionLockHealth", () => {
 
   beforeEach(async () => {
     note.mockClear();
-    envSnapshot = captureEnv(["OPENCLAW_STATE_DIR"]);
-    root = await fs.mkdtemp(path.join(os.tmpdir(), "openclaw-doctor-locks-"));
-    process.env.OPENCLAW_STATE_DIR = root;
+    envSnapshot = captureEnv(["ENTITYTRON_STATE_DIR"]);
+    root = await fs.mkdtemp(path.join(os.tmpdir(), "entitytron-doctor-locks-"));
+    process.env.ENTITYTRON_STATE_DIR = root;
   });
 
   afterEach(async () => {

@@ -1,12 +1,12 @@
 {
-  "name": "@openclaw/acpx",
+  "name": "@entitytron/acpx",
   "version": "2026.3.14",
-  "description": "OpenClaw ACP runtime backend via acpx",
+  "description": "EntityTron ACP runtime backend via acpx",
   "type": "module",
   "dependencies": {
     "acpx": "0.3.0"
   },
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

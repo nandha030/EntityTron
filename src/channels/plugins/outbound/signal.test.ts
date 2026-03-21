@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { signalOutbound } from "../../../../test/channel-outbounds.js";
-import type { OpenClawConfig } from "../../../config/config.js";
+import type { EntityTronConfig } from "../../../config/config.js";
 
 describe("signalOutbound", () => {
-  const cfg: OpenClawConfig = {
+  const cfg: EntityTronConfig = {
     channels: {
       signal: {
         mediaMaxMb: 8,

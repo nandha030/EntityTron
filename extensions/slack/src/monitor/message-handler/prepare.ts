@@ -1,32 +1,32 @@
-import { resolveAckReaction } from "openclaw/plugin-sdk/agent-runtime";
+import { resolveAckReaction } from "entitytron/plugin-sdk/agent-runtime";
 import {
   shouldAckReaction as shouldAckReactionGate,
   type AckReactionScope,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { resolveControlCommandGate } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveConversationLabel } from "openclaw/plugin-sdk/channel-runtime";
-import { logInboundDrop } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveMentionGatingWithBypass } from "openclaw/plugin-sdk/channel-runtime";
-import { recordInboundSession } from "openclaw/plugin-sdk/channel-runtime";
-import { readSessionUpdatedAt, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
-import { hasControlCommand } from "openclaw/plugin-sdk/reply-runtime";
-import { shouldHandleTextCommands } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/channel-runtime";
+import { resolveControlCommandGate } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveConversationLabel } from "entitytron/plugin-sdk/channel-runtime";
+import { logInboundDrop } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveMentionGatingWithBypass } from "entitytron/plugin-sdk/channel-runtime";
+import { recordInboundSession } from "entitytron/plugin-sdk/channel-runtime";
+import { readSessionUpdatedAt, resolveStorePath } from "entitytron/plugin-sdk/config-runtime";
+import { enqueueSystemEvent } from "entitytron/plugin-sdk/infra-runtime";
+import { hasControlCommand } from "entitytron/plugin-sdk/reply-runtime";
+import { shouldHandleTextCommands } from "entitytron/plugin-sdk/reply-runtime";
 import {
   formatInboundEnvelope,
   resolveEnvelopeFormatOptions,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
 import {
   buildPendingHistoryContextFromMap,
   recordPendingHistoryEntryIfEnabled,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { buildMentionRegexes, matchesMentionWithExplicit } from "openclaw/plugin-sdk/reply-runtime";
-import type { FinalizedMsgContext } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { resolveThreadSessionKeys } from "openclaw/plugin-sdk/routing";
-import { logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { resolvePinnedMainDmOwnerFromAllowlist } from "openclaw/plugin-sdk/security-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "entitytron/plugin-sdk/reply-runtime";
+import { buildMentionRegexes, matchesMentionWithExplicit } from "entitytron/plugin-sdk/reply-runtime";
+import type { FinalizedMsgContext } from "entitytron/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "entitytron/plugin-sdk/routing";
+import { resolveThreadSessionKeys } from "entitytron/plugin-sdk/routing";
+import { logVerbose, shouldLogVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { resolvePinnedMainDmOwnerFromAllowlist } from "entitytron/plugin-sdk/security-runtime";
 import { resolveSlackReplyToMode, type ResolvedSlackAccount } from "../../accounts.js";
 import { reactSlackMessage } from "../../actions.js";
 import { sendMessageSlack } from "../../send.js";

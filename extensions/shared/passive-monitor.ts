@@ -1,4 +1,4 @@
-import { runPassiveAccountLifecycle } from "openclaw/plugin-sdk/channel-runtime";
+import { runPassiveAccountLifecycle } from "entitytron/plugin-sdk/channel-runtime";
 
 type StoppableMonitor = {
   stop: () => void;

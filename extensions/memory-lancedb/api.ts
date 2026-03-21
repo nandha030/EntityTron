@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/memory-lancedb";
+export * from "entitytron/plugin-sdk/memory-lancedb";

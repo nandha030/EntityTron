@@ -1,16 +1,16 @@
-import { buildDmGroupAccountAllowlistAdapter } from "openclaw/plugin-sdk/allowlist-config-edit";
+import { buildDmGroupAccountAllowlistAdapter } from "entitytron/plugin-sdk/allowlist-config-edit";
 import {
   attachChannelToResult,
   createAttachedChannelResultAdapter,
   createPairingPrefixStripper,
   createTextPairingAdapter,
   resolveOutboundSendDep,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { attachChannelToResults } from "openclaw/plugin-sdk/channel-send-result";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
-import { buildOutboundBaseSessionKey } from "openclaw/plugin-sdk/core";
-import { resolveTextChunkLimit } from "openclaw/plugin-sdk/reply-runtime";
-import { type RoutePeer } from "openclaw/plugin-sdk/routing";
+} from "entitytron/plugin-sdk/channel-runtime";
+import { attachChannelToResults } from "entitytron/plugin-sdk/channel-send-result";
+import { resolveMarkdownTableMode } from "entitytron/plugin-sdk/config-runtime";
+import { buildOutboundBaseSessionKey } from "entitytron/plugin-sdk/core";
+import { resolveTextChunkLimit } from "entitytron/plugin-sdk/reply-runtime";
+import { type RoutePeer } from "entitytron/plugin-sdk/routing";
 import { resolveSignalAccount, type ResolvedSignalAccount } from "./accounts.js";
 import { markdownToSignalTextChunks } from "./format.js";
 import {

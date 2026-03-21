@@ -1,10 +1,10 @@
 import type { ReplyPayload } from "../../auto-reply/types.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { EntityTronConfig } from "../../config/config.js";
 import { getChannelPlugin, normalizeChannelId } from "./registry.js";
 
 export function shouldSuppressLocalExecApprovalPrompt(params: {
   channel?: string | null;
-  cfg: OpenClawConfig;
+  cfg: EntityTronConfig;
   accountId?: string | null;
   payload: ReplyPayload;
 }): boolean {

@@ -1,40 +1,40 @@
-import { resolveHumanDelayConfig } from "openclaw/plugin-sdk/agent-runtime";
-import { createChannelReplyPipeline } from "openclaw/plugin-sdk/channel-reply-pipeline";
-import { resolveControlCommandGate } from "openclaw/plugin-sdk/channel-runtime";
+import { resolveHumanDelayConfig } from "entitytron/plugin-sdk/agent-runtime";
+import { createChannelReplyPipeline } from "entitytron/plugin-sdk/channel-reply-pipeline";
+import { resolveControlCommandGate } from "entitytron/plugin-sdk/channel-runtime";
 import {
   createChannelInboundDebouncer,
   shouldDebounceTextInbound,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { logInboundDrop, logTypingFailure } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveMentionGatingWithBypass } from "openclaw/plugin-sdk/channel-runtime";
-import { normalizeSignalMessagingTarget } from "openclaw/plugin-sdk/channel-runtime";
-import { recordInboundSession } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveChannelGroupRequireMention } from "openclaw/plugin-sdk/config-runtime";
-import { readSessionUpdatedAt, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
-import { kindFromMime } from "openclaw/plugin-sdk/media-runtime";
-import { hasControlCommand } from "openclaw/plugin-sdk/reply-runtime";
-import { dispatchInboundMessage } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/channel-runtime";
+import { logInboundDrop, logTypingFailure } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveMentionGatingWithBypass } from "entitytron/plugin-sdk/channel-runtime";
+import { normalizeSignalMessagingTarget } from "entitytron/plugin-sdk/channel-runtime";
+import { recordInboundSession } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveChannelGroupRequireMention } from "entitytron/plugin-sdk/config-runtime";
+import { readSessionUpdatedAt, resolveStorePath } from "entitytron/plugin-sdk/config-runtime";
+import { enqueueSystemEvent } from "entitytron/plugin-sdk/infra-runtime";
+import { kindFromMime } from "entitytron/plugin-sdk/media-runtime";
+import { hasControlCommand } from "entitytron/plugin-sdk/reply-runtime";
+import { dispatchInboundMessage } from "entitytron/plugin-sdk/reply-runtime";
 import {
   formatInboundEnvelope,
   formatInboundFromLabel,
   resolveEnvelopeFormatOptions,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
 import {
   buildPendingHistoryContextFromMap,
   clearHistoryEntriesIfEnabled,
   recordPendingHistoryEntryIfEnabled,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { buildMentionRegexes, matchesMentionPatterns } from "openclaw/plugin-sdk/reply-runtime";
-import { createReplyDispatcherWithTyping } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "entitytron/plugin-sdk/reply-runtime";
+import { buildMentionRegexes, matchesMentionPatterns } from "entitytron/plugin-sdk/reply-runtime";
+import { createReplyDispatcherWithTyping } from "entitytron/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "entitytron/plugin-sdk/routing";
+import { danger, logVerbose, shouldLogVerbose } from "entitytron/plugin-sdk/runtime-env";
 import {
   DM_GROUP_ACCESS_REASON,
   resolvePinnedMainDmOwnerFromAllowlist,
-} from "openclaw/plugin-sdk/security-runtime";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/security-runtime";
+import { normalizeE164 } from "entitytron/plugin-sdk/text-runtime";
 import {
   formatSignalPairingIdLine,
   formatSignalSenderDisplay,

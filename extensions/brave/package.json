@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/brave-plugin",
+  "name": "@entitytron/brave-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Brave plugin",
+  "description": "EntityTron Brave plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

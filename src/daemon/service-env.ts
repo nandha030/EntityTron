@@ -252,20 +252,20 @@ export function buildServiceEnvironment(params: {
   const { env, port, launchdLabel, extraPathDirs } = params;
   const platform = params.platform ?? process.platform;
   const sharedEnv = resolveSharedServiceEnvironmentFields(env, platform, extraPathDirs);
-  const profile = env.OPENCLAW_PROFILE;
+  const profile = env.ENTITYTRON_PROFILE;
   const resolvedLaunchdLabel =
     launchdLabel || (platform === "darwin" ? resolveGatewayLaunchAgentLabel(profile) : undefined);
   const systemdUnit = `${resolveGatewaySystemdServiceName(profile)}.service`;
   return {
     ...buildCommonServiceEnvironment(env, sharedEnv),
-    OPENCLAW_PROFILE: profile,
-    OPENCLAW_GATEWAY_PORT: String(port),
-    OPENCLAW_LAUNCHD_LABEL: resolvedLaunchdLabel,
-    OPENCLAW_SYSTEMD_UNIT: systemdUnit,
-    OPENCLAW_WINDOWS_TASK_NAME: resolveGatewayWindowsTaskName(profile),
-    OPENCLAW_SERVICE_MARKER: GATEWAY_SERVICE_MARKER,
-    OPENCLAW_SERVICE_KIND: GATEWAY_SERVICE_KIND,
-    OPENCLAW_SERVICE_VERSION: VERSION,
+    ENTITYTRON_PROFILE: profile,
+    ENTITYTRON_GATEWAY_PORT: String(port),
+    ENTITYTRON_LAUNCHD_LABEL: resolvedLaunchdLabel,
+    ENTITYTRON_SYSTEMD_UNIT: systemdUnit,
+    ENTITYTRON_WINDOWS_TASK_NAME: resolveGatewayWindowsTaskName(profile),
+    ENTITYTRON_SERVICE_MARKER: GATEWAY_SERVICE_MARKER,
+    ENTITYTRON_SERVICE_KIND: GATEWAY_SERVICE_KIND,
+    ENTITYTRON_SERVICE_VERSION: VERSION,
   };
 }
 
@@ -278,18 +278,18 @@ export function buildNodeServiceEnvironment(params: {
   const platform = params.platform ?? process.platform;
   const sharedEnv = resolveSharedServiceEnvironmentFields(env, platform, extraPathDirs);
   const gatewayToken =
-    env.OPENCLAW_GATEWAY_TOKEN?.trim() || env.CLAWDBOT_GATEWAY_TOKEN?.trim() || undefined;
+    env.ENTITYTRON_GATEWAY_TOKEN?.trim() || env.CLAWDBOT_GATEWAY_TOKEN?.trim() || undefined;
   return {
     ...buildCommonServiceEnvironment(env, sharedEnv),
-    OPENCLAW_GATEWAY_TOKEN: gatewayToken,
-    OPENCLAW_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
-    OPENCLAW_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
-    OPENCLAW_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
-    OPENCLAW_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
-    OPENCLAW_LOG_PREFIX: "node",
-    OPENCLAW_SERVICE_MARKER: NODE_SERVICE_MARKER,
-    OPENCLAW_SERVICE_KIND: NODE_SERVICE_KIND,
-    OPENCLAW_SERVICE_VERSION: VERSION,
+    ENTITYTRON_GATEWAY_TOKEN: gatewayToken,
+    ENTITYTRON_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
+    ENTITYTRON_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
+    ENTITYTRON_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
+    ENTITYTRON_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
+    ENTITYTRON_LOG_PREFIX: "node",
+    ENTITYTRON_SERVICE_MARKER: NODE_SERVICE_MARKER,
+    ENTITYTRON_SERVICE_KIND: NODE_SERVICE_KIND,
+    ENTITYTRON_SERVICE_VERSION: VERSION,
   };
 }
 
@@ -303,8 +303,8 @@ function buildCommonServiceEnvironment(
     ...sharedEnv.proxyEnv,
     NODE_EXTRA_CA_CERTS: sharedEnv.nodeCaCerts,
     NODE_USE_SYSTEM_CA: sharedEnv.nodeUseSystemCa,
-    OPENCLAW_STATE_DIR: sharedEnv.stateDir,
-    OPENCLAW_CONFIG_PATH: sharedEnv.configPath,
+    ENTITYTRON_STATE_DIR: sharedEnv.stateDir,
+    ENTITYTRON_CONFIG_PATH: sharedEnv.configPath,
   };
   if (sharedEnv.minimalPath) {
     serviceEnv.PATH = sharedEnv.minimalPath;
@@ -317,8 +317,8 @@ function resolveSharedServiceEnvironmentFields(
   platform: NodeJS.Platform,
   extraPathDirs: string[] | undefined,
 ): SharedServiceEnvironmentFields {
-  const stateDir = env.OPENCLAW_STATE_DIR;
-  const configPath = env.OPENCLAW_CONFIG_PATH;
+  const stateDir = env.ENTITYTRON_STATE_DIR;
+  const configPath = env.ENTITYTRON_CONFIG_PATH;
   // Keep a usable temp directory for supervised services even when the host env omits TMPDIR.
   const tmpDir = env.TMPDIR?.trim() || os.tmpdir();
   const proxyEnv = readServiceProxyEnvironment(env);

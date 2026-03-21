@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/voice-call";
+export * from "entitytron/plugin-sdk/voice-call";

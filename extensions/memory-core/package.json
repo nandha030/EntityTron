@@ -1,18 +1,18 @@
 {
-  "name": "@openclaw/memory-core",
+  "name": "@entitytron/memory-core",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw core memory search plugin",
+  "description": "EntityTron core memory search plugin",
   "type": "module",
   "peerDependencies": {
-    "openclaw": ">=2026.3.11"
+    "entitytron": ">=2026.3.11"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "entitytron": {
       "optional": true
     }
   },
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

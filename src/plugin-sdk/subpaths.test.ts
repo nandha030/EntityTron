@@ -1,44 +1,44 @@
-import * as bluebubblesSdk from "openclaw/plugin-sdk/bluebubbles";
-import * as channelPairingSdk from "openclaw/plugin-sdk/channel-pairing";
-import * as channelReplyPipelineSdk from "openclaw/plugin-sdk/channel-reply-pipeline";
-import * as channelRuntimeSdk from "openclaw/plugin-sdk/channel-runtime";
-import * as channelSendResultSdk from "openclaw/plugin-sdk/channel-send-result";
-import * as channelSetupSdk from "openclaw/plugin-sdk/channel-setup";
-import * as coreSdk from "openclaw/plugin-sdk/core";
+import * as bluebubblesSdk from "entitytron/plugin-sdk/bluebubbles";
+import * as channelPairingSdk from "entitytron/plugin-sdk/channel-pairing";
+import * as channelReplyPipelineSdk from "entitytron/plugin-sdk/channel-reply-pipeline";
+import * as channelRuntimeSdk from "entitytron/plugin-sdk/channel-runtime";
+import * as channelSendResultSdk from "entitytron/plugin-sdk/channel-send-result";
+import * as channelSetupSdk from "entitytron/plugin-sdk/channel-setup";
+import * as coreSdk from "entitytron/plugin-sdk/core";
 import type {
   ChannelMessageActionContext as CoreChannelMessageActionContext,
-  OpenClawPluginApi as CoreOpenClawPluginApi,
+  EntityTronPluginApi as CoreEntityTronPluginApi,
   PluginRuntime as CorePluginRuntime,
-} from "openclaw/plugin-sdk/core";
-import * as directoryRuntimeSdk from "openclaw/plugin-sdk/directory-runtime";
-import * as discordSdk from "openclaw/plugin-sdk/discord";
-import * as imessageSdk from "openclaw/plugin-sdk/imessage";
-import * as imessageCoreSdk from "openclaw/plugin-sdk/imessage-core";
-import * as lazyRuntimeSdk from "openclaw/plugin-sdk/lazy-runtime";
-import * as ollamaSetupSdk from "openclaw/plugin-sdk/ollama-setup";
-import * as providerModelsSdk from "openclaw/plugin-sdk/provider-models";
-import * as providerSetupSdk from "openclaw/plugin-sdk/provider-setup";
-import * as replyPayloadSdk from "openclaw/plugin-sdk/reply-payload";
-import * as routingSdk from "openclaw/plugin-sdk/routing";
-import * as runtimeSdk from "openclaw/plugin-sdk/runtime";
-import * as sandboxSdk from "openclaw/plugin-sdk/sandbox";
-import * as secretInputSdk from "openclaw/plugin-sdk/secret-input";
-import * as selfHostedProviderSetupSdk from "openclaw/plugin-sdk/self-hosted-provider-setup";
-import * as setupSdk from "openclaw/plugin-sdk/setup";
-import * as slackSdk from "openclaw/plugin-sdk/slack";
-import * as telegramSdk from "openclaw/plugin-sdk/telegram";
-import * as testingSdk from "openclaw/plugin-sdk/testing";
-import * as webhookIngressSdk from "openclaw/plugin-sdk/webhook-ingress";
-import * as whatsappSdk from "openclaw/plugin-sdk/whatsapp";
-import * as whatsappActionRuntimeSdk from "openclaw/plugin-sdk/whatsapp-action-runtime";
-import * as whatsappLoginQrSdk from "openclaw/plugin-sdk/whatsapp-login-qr";
+} from "entitytron/plugin-sdk/core";
+import * as directoryRuntimeSdk from "entitytron/plugin-sdk/directory-runtime";
+import * as discordSdk from "entitytron/plugin-sdk/discord";
+import * as imessageSdk from "entitytron/plugin-sdk/imessage";
+import * as imessageCoreSdk from "entitytron/plugin-sdk/imessage-core";
+import * as lazyRuntimeSdk from "entitytron/plugin-sdk/lazy-runtime";
+import * as ollamaSetupSdk from "entitytron/plugin-sdk/ollama-setup";
+import * as providerModelsSdk from "entitytron/plugin-sdk/provider-models";
+import * as providerSetupSdk from "entitytron/plugin-sdk/provider-setup";
+import * as replyPayloadSdk from "entitytron/plugin-sdk/reply-payload";
+import * as routingSdk from "entitytron/plugin-sdk/routing";
+import * as runtimeSdk from "entitytron/plugin-sdk/runtime";
+import * as sandboxSdk from "entitytron/plugin-sdk/sandbox";
+import * as secretInputSdk from "entitytron/plugin-sdk/secret-input";
+import * as selfHostedProviderSetupSdk from "entitytron/plugin-sdk/self-hosted-provider-setup";
+import * as setupSdk from "entitytron/plugin-sdk/setup";
+import * as slackSdk from "entitytron/plugin-sdk/slack";
+import * as telegramSdk from "entitytron/plugin-sdk/telegram";
+import * as testingSdk from "entitytron/plugin-sdk/testing";
+import * as webhookIngressSdk from "entitytron/plugin-sdk/webhook-ingress";
+import * as whatsappSdk from "entitytron/plugin-sdk/whatsapp";
+import * as whatsappActionRuntimeSdk from "entitytron/plugin-sdk/whatsapp-action-runtime";
+import * as whatsappLoginQrSdk from "entitytron/plugin-sdk/whatsapp-login-qr";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { ChannelMessageActionContext } from "../channels/plugins/types.js";
 import type { PluginRuntime } from "../plugins/runtime/types.js";
-import type { OpenClawPluginApi } from "../plugins/types.js";
+import type { EntityTronPluginApi } from "../plugins/types.js";
 import type {
   ChannelMessageActionContext as SharedChannelMessageActionContext,
-  OpenClawPluginApi as SharedOpenClawPluginApi,
+  EntityTronPluginApi as SharedEntityTronPluginApi,
   PluginRuntime as SharedPluginRuntime,
 } from "./channel-plugin-common.js";
 import { pluginSdkSubpaths } from "./entrypoints.js";
@@ -47,12 +47,12 @@ const importPluginSdkSubpath = (specifier: string) => import(/* @vite-ignore */ 
 
 const bundledExtensionSubpathLoaders = pluginSdkSubpaths.map((id: string) => ({
   id,
-  load: () => importPluginSdkSubpath(`openclaw/plugin-sdk/${id}`),
+  load: () => importPluginSdkSubpath(`entitytron/plugin-sdk/${id}`),
 }));
 
 const asExports = (mod: object) => mod as Record<string, unknown>;
-const accountHelpersSdk = await import("openclaw/plugin-sdk/account-helpers");
-const allowlistEditSdk = await import("openclaw/plugin-sdk/allowlist-config-edit");
+const accountHelpersSdk = await import("entitytron/plugin-sdk/account-helpers");
+const allowlistEditSdk = await import("entitytron/plugin-sdk/allowlist-config-edit");
 
 describe("plugin-sdk subpath exports", () => {
   it("keeps the curated public list free of internal implementation subpaths", () => {
@@ -193,7 +193,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports shared core types used by bundled channels", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<OpenClawPluginApi>();
+    expectTypeOf<CoreEntityTronPluginApi>().toMatchTypeOf<EntityTronPluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<PluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<ChannelMessageActionContext>();
   });
@@ -204,7 +204,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("keeps core shared types aligned with the channel prelude", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<SharedOpenClawPluginApi>();
+    expectTypeOf<CoreEntityTronPluginApi>().toMatchTypeOf<SharedEntityTronPluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<SharedPluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<SharedChannelMessageActionContext>();
   });

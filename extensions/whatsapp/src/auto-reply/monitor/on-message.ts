@@ -1,10 +1,10 @@
-import { loadConfig } from "openclaw/plugin-sdk/config-runtime";
-import type { getReplyFromConfig } from "openclaw/plugin-sdk/reply-runtime";
-import type { MsgContext } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { buildGroupHistoryKey } from "openclaw/plugin-sdk/routing";
-import { logVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+import { loadConfig } from "entitytron/plugin-sdk/config-runtime";
+import type { getReplyFromConfig } from "entitytron/plugin-sdk/reply-runtime";
+import type { MsgContext } from "entitytron/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "entitytron/plugin-sdk/routing";
+import { buildGroupHistoryKey } from "entitytron/plugin-sdk/routing";
+import { logVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { normalizeE164 } from "entitytron/plugin-sdk/text-runtime";
 import type { MentionConfig } from "../mentions.js";
 import type { WebInboundMsg } from "../types.js";
 import { maybeBroadcastMessage } from "./broadcast.js";
@@ -26,7 +26,7 @@ export function createWebOnMessageHandler(params: {
   echoTracker: EchoTracker;
   backgroundTasks: Set<Promise<unknown>>;
   replyResolver: typeof getReplyFromConfig;
-  replyLogger: ReturnType<(typeof import("openclaw/plugin-sdk/runtime-env"))["getChildLogger"]>;
+  replyLogger: ReturnType<(typeof import("entitytron/plugin-sdk/runtime-env"))["getChildLogger"]>;
   baseMentionConfig: MentionConfig;
   account: { authDir?: string; accountId?: string };
 }) {

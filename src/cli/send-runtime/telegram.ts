@@ -1,7 +1,7 @@
-import { sendMessageTelegram as sendMessageTelegramImpl } from "openclaw/plugin-sdk/telegram";
+import { sendMessageTelegram as sendMessageTelegramImpl } from "entitytron/plugin-sdk/telegram";
 
 type RuntimeSend = {
-  sendMessage: typeof import("openclaw/plugin-sdk/telegram").sendMessageTelegram;
+  sendMessage: typeof import("entitytron/plugin-sdk/telegram").sendMessageTelegram;
 };
 
 export const runtimeSend = {

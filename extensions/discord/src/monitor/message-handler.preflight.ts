@@ -1,34 +1,34 @@
 import { ChannelType, MessageType, type Message, type User } from "@buape/carbon";
 import { Routes, type APIMessage } from "discord-api-types/v10";
-import { formatAllowlistMatchMeta } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveControlCommandGate } from "openclaw/plugin-sdk/channel-runtime";
-import { logInboundDrop } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveMentionGatingWithBypass } from "openclaw/plugin-sdk/channel-runtime";
-import { loadConfig } from "openclaw/plugin-sdk/config-runtime";
-import { isDangerousNameMatchingEnabled } from "openclaw/plugin-sdk/config-runtime";
+import { formatAllowlistMatchMeta } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveControlCommandGate } from "entitytron/plugin-sdk/channel-runtime";
+import { logInboundDrop } from "entitytron/plugin-sdk/channel-runtime";
+import { resolveMentionGatingWithBypass } from "entitytron/plugin-sdk/channel-runtime";
+import { loadConfig } from "entitytron/plugin-sdk/config-runtime";
+import { isDangerousNameMatchingEnabled } from "entitytron/plugin-sdk/config-runtime";
 import {
   ensureConfiguredBindingRouteReady,
   resolveConfiguredBindingRoute,
-} from "openclaw/plugin-sdk/conversation-runtime";
+} from "entitytron/plugin-sdk/conversation-runtime";
 import {
   getSessionBindingService,
   type SessionBindingRecord,
-} from "openclaw/plugin-sdk/conversation-runtime";
-import { buildPairingReply } from "openclaw/plugin-sdk/conversation-runtime";
-import { isPluginOwnedSessionBindingRecord } from "openclaw/plugin-sdk/conversation-runtime";
-import { recordChannelActivity } from "openclaw/plugin-sdk/infra-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
-import { hasControlCommand } from "openclaw/plugin-sdk/reply-runtime";
-import { shouldHandleTextCommands } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/conversation-runtime";
+import { buildPairingReply } from "entitytron/plugin-sdk/conversation-runtime";
+import { isPluginOwnedSessionBindingRecord } from "entitytron/plugin-sdk/conversation-runtime";
+import { recordChannelActivity } from "entitytron/plugin-sdk/infra-runtime";
+import { enqueueSystemEvent } from "entitytron/plugin-sdk/infra-runtime";
+import { hasControlCommand } from "entitytron/plugin-sdk/reply-runtime";
+import { shouldHandleTextCommands } from "entitytron/plugin-sdk/reply-runtime";
 import {
   recordPendingHistoryEntryIfEnabled,
   type HistoryEntry,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { buildMentionRegexes, matchesMentionWithExplicit } from "openclaw/plugin-sdk/reply-runtime";
-import { DEFAULT_ACCOUNT_ID } from "openclaw/plugin-sdk/routing";
-import { logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { getChildLogger } from "openclaw/plugin-sdk/runtime-env";
-import { logDebug } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { buildMentionRegexes, matchesMentionWithExplicit } from "entitytron/plugin-sdk/reply-runtime";
+import { DEFAULT_ACCOUNT_ID } from "entitytron/plugin-sdk/routing";
+import { logVerbose, shouldLogVerbose } from "entitytron/plugin-sdk/runtime-env";
+import { getChildLogger } from "entitytron/plugin-sdk/runtime-env";
+import { logDebug } from "entitytron/plugin-sdk/text-runtime";
 import { fetchPluralKitMessageInfo } from "../pluralkit.js";
 import { sendMessageDiscord } from "../send.js";
 import {

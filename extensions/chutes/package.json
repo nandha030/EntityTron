@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/chutes-provider",
+  "name": "@entitytron/chutes-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Chutes.ai provider plugin",
+  "description": "EntityTron Chutes.ai provider plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

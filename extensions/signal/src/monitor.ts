@@ -1,28 +1,28 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import type { SignalReactionNotificationMode } from "openclaw/plugin-sdk/config-runtime";
-import { loadConfig } from "openclaw/plugin-sdk/config-runtime";
+import type { EntityTronConfig } from "entitytron/plugin-sdk/config-runtime";
+import type { SignalReactionNotificationMode } from "entitytron/plugin-sdk/config-runtime";
+import { loadConfig } from "entitytron/plugin-sdk/config-runtime";
 import {
   resolveAllowlistProviderRuntimeGroupPolicy,
   resolveDefaultGroupPolicy,
   warnMissingProviderGroupPolicyFallbackOnce,
-} from "openclaw/plugin-sdk/config-runtime";
-import type { BackoffPolicy } from "openclaw/plugin-sdk/infra-runtime";
-import { waitForTransportReady } from "openclaw/plugin-sdk/infra-runtime";
-import { saveMediaBuffer } from "openclaw/plugin-sdk/media-runtime";
+} from "entitytron/plugin-sdk/config-runtime";
+import type { BackoffPolicy } from "entitytron/plugin-sdk/infra-runtime";
+import { waitForTransportReady } from "entitytron/plugin-sdk/infra-runtime";
+import { saveMediaBuffer } from "entitytron/plugin-sdk/media-runtime";
 import {
   deliverTextOrMediaReply,
   resolveSendableOutboundReplyParts,
-} from "openclaw/plugin-sdk/reply-payload";
-import type { ReplyPayload } from "openclaw/plugin-sdk/reply-runtime";
+} from "entitytron/plugin-sdk/reply-payload";
+import type { ReplyPayload } from "entitytron/plugin-sdk/reply-runtime";
 import {
   chunkTextWithMode,
   resolveChunkMode,
   resolveTextChunkLimit,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { DEFAULT_GROUP_HISTORY_LIMIT, type HistoryEntry } from "openclaw/plugin-sdk/reply-runtime";
-import { createNonExitingRuntime, type RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
-import { normalizeStringEntries } from "openclaw/plugin-sdk/text-runtime";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "entitytron/plugin-sdk/reply-runtime";
+import { DEFAULT_GROUP_HISTORY_LIMIT, type HistoryEntry } from "entitytron/plugin-sdk/reply-runtime";
+import { createNonExitingRuntime, type RuntimeEnv } from "entitytron/plugin-sdk/runtime-env";
+import { normalizeStringEntries } from "entitytron/plugin-sdk/text-runtime";
+import { normalizeE164 } from "entitytron/plugin-sdk/text-runtime";
 import { resolveSignalAccount } from "./accounts.js";
 import { signalCheck, signalRpcRequest } from "./client.js";
 import { formatSignalDaemonExit, spawnSignalDaemon, type SignalDaemonHandle } from "./daemon.js";
@@ -41,7 +41,7 @@ export type MonitorSignalOpts = {
   abortSignal?: AbortSignal;
   account?: string;
   accountId?: string;
-  config?: OpenClawConfig;
+  config?: EntityTronConfig;
   baseUrl?: string;
   autoStart?: boolean;
   startupTimeoutMs?: number;

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/xai-plugin",
+  "name": "@entitytron/xai-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw xAI plugin",
+  "description": "EntityTron xAI plugin",
   "type": "module",
-  "openclaw": {
+  "entitytron": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,7 +1,7 @@
-import type { ReplyToMode } from "openclaw/plugin-sdk/config-runtime";
-import type { TelegramAccountConfig } from "openclaw/plugin-sdk/config-runtime";
-import { danger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
+import type { ReplyToMode } from "entitytron/plugin-sdk/config-runtime";
+import type { TelegramAccountConfig } from "entitytron/plugin-sdk/config-runtime";
+import { danger } from "entitytron/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "entitytron/plugin-sdk/runtime-env";
 import type { TelegramBotDeps } from "./bot-deps.js";
 import {
   buildTelegramMessageContext,

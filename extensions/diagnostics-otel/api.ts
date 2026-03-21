@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/diagnostics-otel";
+export * from "entitytron/plugin-sdk/diagnostics-otel";
