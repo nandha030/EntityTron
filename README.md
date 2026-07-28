@@ -1,4 +1,4 @@
-# 🦞 OpenClaw — Personal AI Assistant
+# Entity_tron — Personal AI Assistant
 
 <p align="center">
     <picture>
